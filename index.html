@@ -1,0 +1,679 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOGÓN URBANO | Restaurante</title>
+
+<style>
+:root {
+  --red: #e63927;
+  --gold: #e6b85c;
+  --dark: #111;
+  --light: #f7f4ef;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--dark);
+  color: white;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(15,15,15,.96);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 7%;
+  border-bottom: 1px solid #333;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--gold);
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+.cart-button, .main-button {
+  background: var(--red);
+  border: none;
+  padding: 12px 20px;
+  color: white;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: .3s;
+}
+
+.cart-button:hover, .main-button:hover {
+  background: #b92317;
+  transform: scale(1.05);
+}
+
+.hero {
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  padding: 70px 10%;
+  background:
+  linear-gradient(90deg, rgba(0,0,0,.9), rgba(0,0,0,.3)),
+  url("https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1800&q=85")
+  center/cover;
+}
+
+.hero-content {
+  max-width: 600px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 7vw, 75px);
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  color: var(--gold);
+}
+
+.hero p {
+  font-size: 19px;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+section {
+  padding: 85px 8%;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-title h2 {
+  font-size: 38px;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.section-title p {
+  color: #bbb;
+}
+
+.about {
+  background: var(--light);
+  color: #222;
+  text-align: center;
+}
+
+.about .section-title h2 {
+  color: #b52c1e;
+}
+
+.about p {
+  max-width: 750px;
+  margin: auto;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.menu {
+  background: #151515;
+}
+
+.filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 35px;
+}
+
+.filter-btn {
+  padding: 10px 20px;
+  border: 1px solid var(--gold);
+  color: white;
+  background: transparent;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.filter-btn.active, .filter-btn:hover {
+  background: var(--gold);
+  color: #111;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+  gap: 25px;
+}
+
+.product {
+  background: #242424;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: .3s;
+  animation: appear .5s ease;
+}
+
+.product:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 30px #0008;
+}
+
+.product img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.product-info {
+  padding: 20px;
+}
+
+.product-info h3 {
+  margin-bottom: 10px;
+  color: var(--gold);
+}
+
+.product-info p {
+  color: #ccc;
+  min-height: 40px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.price {
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+.product-info button {
+  width: 100%;
+}
+
+.reservation {
+  background: #222;
+}
+
+.reservation form {
+  max-width: 550px;
+  margin: auto;
+  display: grid;
+  gap: 15px;
+}
+
+.reservation input, .reservation select {
+  padding: 15px;
+  border-radius: 8px;
+  border: none;
+  font-size: 16px;
+}
+
+.reservation h2 {
+  text-align: center;
+  color: var(--gold);
+  margin-bottom: 30px;
+}
+
+footer {
+  background: #090909;
+  padding: 35px;
+  text-align: center;
+  color: #aaa;
+  line-height: 2;
+}
+
+footer strong {
+  color: var(--gold);
+  font-size: 22px;
+}
+
+.cart-panel {
+  position: fixed;
+  right: -400px;
+  top: 0;
+  width: min(350px, 90%);
+  height: 100vh;
+  background: #202020;
+  z-index: 200;
+  padding: 25px;
+  transition: .4s;
+  overflow-y: auto;
+  box-shadow: -5px 0 20px #0008;
+}
+
+.cart-panel.open {
+  right: 0;
+}
+
+.cart-panel h2 {
+  color: var(--gold);
+  margin-bottom: 25px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid #444;
+}
+
+.cart-item button {
+  background: var(--red);
+  border: none;
+  color: white;
+  padding: 5px 9px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.cart-total {
+  font-size: 23px;
+  margin: 25px 0;
+  color: var(--gold);
+}
+
+.close-cart {
+  float: right;
+  cursor: pointer;
+  font-size: 25px;
+}
+
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #0009;
+  z-index: 150;
+}
+
+.overlay.show {
+  display: block;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media(max-width:700px) {
+  header {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 15px;
+    font-size: 13px;
+  }
+
+  .hero {
+    min-height: 500px;
+    padding: 50px 7%;
+  }
+
+  section {
+    padding: 65px 6%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🔥 FOGÓN URBANO</div>
+
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#menu">Menú</a>
+    <a href="#reservar">Reservaciones</a>
+  </nav>
+
+  <button class="cart-button" onclick="toggleCart()">
+    🛒 Carrito (<span id="cart-count">0</span>)
+  </button>
+</header>
+
+<div class="hero" id="inicio">
+  <div class="hero-content">
+    <h1>EL SABOR DE LA <span>BUENA BRASA</span></h1>
+    <p>
+      Disfruta una experiencia única con ingredientes frescos,
+      recetas especiales y el auténtico sabor de la parrilla.
+    </p>
+    <a href="#menu">
+      <button class="main-button">VER NUESTRO MENÚ</button>
+    </a>
+  </div>
+</div>
+
+<section class="about" id="nosotros">
+  <div class="section-title">
+    <h2>Sobre nosotros</h2>
+    <p>Pasión por la comida, tradición en cada platillo.</p>
+  </div>
+
+  <p>
+    En FOGÓN URBANO creemos que una buena comida reúne a las personas.
+    Somos un restaurante creado para ofrecer platillos deliciosos,
+    atención amable y momentos inolvidables. Nuestra especialidad
+    son las hamburguesas artesanales, tacos y cortes preparados
+    al momento.
+  </p>
+</section>
+
+<section class="menu" id="menu">
+  <div class="section-title">
+    <h2>NUESTRO MENÚ</h2>
+    <p>Encuentra tu próximo platillo favorito.</p>
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterMenu('todos',this)">Todos</button>
+    <button class="filter-btn" onclick="filterMenu('hamburguesas',this)">Hamburguesas</button>
+    <button class="filter-btn" onclick="filterMenu('tacos',this)">Tacos</button>
+    <button class="filter-btn" onclick="filterMenu('bebidas',this)">Bebidas</button>
+    <button class="filter-btn" onclick="filterMenu('postres',this)">Postres</button>
+  </div>
+
+  <div class="products" id="products"></div>
+</section>
+
+<section class="reservation" id="reservar">
+  <h2>RESERVA TU MESA</h2>
+
+  <form id="reservation-form">
+    <input type="text" id="name" placeholder="Tu nombre" required>
+    <input type="email" id="email" placeholder="Tu correo electrónico" required>
+    <input type="date" id="date" required>
+    <input type="time" id="time" required>
+
+    <select id="people" required>
+      <option value="">Número de personas</option>
+      <option>1 persona</option>
+      <option>2 personas</option>
+      <option>3 personas</option>
+      <option>4 personas</option>
+      <option>5 personas</option>
+      <option>6 personas</option>
+    </select>
+
+    <button class="main-button" type="submit">
+      CONFIRMAR RESERVACIÓN
+    </button>
+  </form>
+</section>
+
+<footer>
+  <strong>🔥 FOGÓN URBANO</strong>
+  <p>El verdadero sabor está en la parrilla.</p>
+  <p>Horario: Lunes a domingo | 1:00 PM - 11:00 PM</p>
+  <p>© 2026 FOGÓN URBANO. Todos los derechos reservados.</p>
+</footer>
+
+<div class="overlay" id="overlay" onclick="toggleCart()"></div>
+
+<div class="cart-panel" id="cart">
+  <span class="close-cart" onclick="toggleCart()">✖</span>
+  <h2>Tu carrito 🛒</h2>
+  <div id="cart-items"></div>
+  <div class="cart-total">
+    Total: $<span id="total">0</span> MXN
+  </div>
+  <button class="main-button" onclick="checkout()">
+    FINALIZAR PEDIDO
+  </button>
+</div>
+
+<script>
+const products = [
+  {
+    name:"Hamburguesa Clásica",
+    category:"hamburguesas",
+    description:"Carne de res, queso cheddar, lechuga y salsa especial.",
+    price:129,
+    image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600"
+  },
+  {
+    name:"Hamburguesa BBQ",
+    category:"hamburguesas",
+    description:"Carne a la parrilla, tocino, queso y salsa BBQ.",
+    price:159,
+    image:"https://images.unsplash.com/photo-1553979459-d2229ba7433a?w=600"
+  },
+  {
+    name:"Tacos de Arrachera",
+    category:"tacos",
+    description:"Tres tacos con arrachera, cebolla y cilantro.",
+    price:115,
+    image:"https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=600"
+  },
+  {
+    name:"Tacos al Pastor",
+    category:"tacos",
+    description:"Tacos tradicionales con piña y salsa de la casa.",
+    price:95,
+    image:"https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600"
+  },
+  {
+    name:"Limonada Natural",
+    category:"bebidas",
+    description:"Limonada fresca preparada al momento.",
+    price:35,
+    image:"https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?w=600"
+  },
+  {
+    name:"Malteada de Chocolate",
+    category:"bebidas",
+    description:"Malteada cremosa con chocolate.",
+    price:65,
+    image:"https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600"
+  },
+  {
+    name:"Cheesecake",
+    category:"postres",
+    description:"Pastel de queso con cubierta de frutos rojos.",
+    price:75,
+    image:"https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=600"
+  },
+  {
+    name:"Brownie de Chocolate",
+    category:"postres",
+    description:"Brownie de chocolate con una textura suave.",
+    price:69,
+    image:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600"
+  }
+];
+
+let cart = [];
+
+function showProducts(category="todos") {
+  const container = document.getElementById("products");
+  container.innerHTML = "";
+
+  const filtered = products.filter(p =>
+    category === "todos" || p.category === category
+  );
+
+  filtered.forEach((p) => {
+    const index = products.indexOf(p);
+
+    container.innerHTML += `
+      <article class="product">
+        <img src="${p.image}" alt="${p.name}" loading="lazy">
+        <div class="product-info">
+          <h3>${p.name}</h3>
+          <p>${p.description}</p>
+          <div class="price">$${p.price} MXN</div>
+          <button class="main-button" onclick="addToCart(${index})">
+            AGREGAR AL CARRITO
+          </button>
+        </div>
+      </article>
+    `;
+  });
+}
+
+function filterMenu(category, button) {
+  document.querySelectorAll(".filter-btn").forEach(b =>
+    b.classList.remove("active")
+  );
+
+  button.classList.add("active");
+  showProducts(category);
+}
+
+function addToCart(index) {
+  const product = products[index];
+  const found = cart.find(item => item.name === product.name);
+
+  if (found) {
+    found.quantity++;
+  } else {
+    cart.push({...product, quantity:1});
+  }
+
+  updateCart();
+}
+
+function updateCart() {
+  const container = document.getElementById("cart-items");
+  container.innerHTML = "";
+
+  let total = 0;
+  let count = 0;
+
+  cart.forEach((item,index) => {
+    total += item.price * item.quantity;
+    count += item.quantity;
+
+    container.innerHTML += `
+      <div class="cart-item">
+        <div>
+          <strong>${item.name}</strong><br>
+          ${item.quantity} x $${item.price}
+        </div>
+        <button onclick="removeItem(${index})">✖</button>
+      </div>
+    `;
+  });
+
+  if (cart.length === 0) {
+    container.innerHTML = "<p>Tu carrito está vacío.</p>";
+  }
+
+  document.getElementById("total").textContent = total;
+  document.getElementById("cart-count").textContent = count;
+}
+
+function removeItem(index) {
+  cart[index].quantity--;
+
+  if (cart[index].quantity <= 0) {
+    cart.splice(index,1);
+  }
+
+  updateCart();
+}
+
+function toggleCart() {
+  document.getElementById("cart").classList.toggle("open");
+  document.getElementById("overlay").classList.toggle("show");
+}
+
+function checkout() {
+  if (cart.length === 0) {
+    alert("Agrega productos antes de finalizar tu pedido.");
+    return;
+  }
+
+  let message = "¡Gracias por elegir FOGÓN URBANO!\\n\\n";
+
+  cart.forEach(item => {
+    message += `${item.quantity} x ${item.name}\\n`;
+  });
+
+  message += `\\nTotal: $${cart.reduce((sum,item) =>
+    sum + item.price * item.quantity,0)} MXN`;
+
+  alert(message + "\\n\\nEste es un pedido de demostración.");
+  cart = [];
+  updateCart();
+  toggleCart();
+}
+
+document.getElementById("reservation-form")
+.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const date = document.getElementById("date").value;
+  const time = document.getElementById("time").value;
+  const people = document.getElementById("people").value;
+
+  alert(
+    "¡Reservación registrada en FOGÓN URBANO (demostración)!\\n\\n" +
+    "Nombre: " + name +
+    "\\nFecha: " + date +
+    "\\nHora: " + time +
+    "\\nPersonas: " + people
+  );
+
+  this.reset();
+});
+
+const dateInput = document.getElementById("date");
+const today = new Date();
+const localDate = new Date(
+  today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
+
+dateInput.min = localDate;
+
+showProducts();
+updateCart();
+</script>
+
+</body>
+</html>
